@@ -1,10 +1,17 @@
-const express = require('express');
+const express = require("express");
 const app = express();
 
-app.get('/', (req, res) => {
-  res.send("Hello from Jenkins + Docker 🚀");
+// Root route
+app.get("/", (req, res) => {
+  res.send("Hello from backend");
 });
 
-app.listen(3000, () => {
+// 👉 ADD THIS NEW ROUTE
+app.get("/api", (req, res) => {
+  res.send("Backend API working");
+});
+
+// Server start
+app.listen(3000, "0.0.0.0", () => {
   console.log("Server running on port 3000");
 });
